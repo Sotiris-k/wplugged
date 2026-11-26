@@ -8,6 +8,15 @@ eleventyNavigation:
   order: 2
 ---
 
+## Requirements
+WebHotelier for WordPress requires:
+
+- WordPress 6.3 or later
+- PHP 7.4 or later
+- A WebHotelier account and the booking URL assigned to your hotel
+
+The plugin is tested up to WordPress 7.1.
+
 ## Installation
 The easiest way to install the plugin is:
 

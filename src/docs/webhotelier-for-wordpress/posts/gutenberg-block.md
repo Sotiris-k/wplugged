@@ -18,3 +18,6 @@ block sidebar are applied live in the editor.
 
 This provides a convenient, visual way to place forms inside posts and pages
 without using shortcodes.
+
+As of version 1.12.0, the block uses the WordPress Block API v3 and works with
+the iframed block editor introduced in WordPress 7.1.

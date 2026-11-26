@@ -1,12 +1,10 @@
-const { parse, stringify } = require('himalaya'); // eslint-disable-line
-const Image = require('@11ty/eleventy-img'); // eslint-disable-line
+const { readFile } = require('node:fs/promises');
+const path = require('node:path');
+const { parse, stringify } = require('himalaya');
 
 module.exports = async (src, cls) => {
-  const metadata = await Image(src, {
-    formats: ['svg'],
-    dryRun: true,
-  });
-  const svg = parse(metadata.svg[0].buffer.toString());
+  const source = await readFile(path.resolve(src), 'utf8');
+  const svg = parse(source);
 
   svg[0].attributes.push({
     key: 'class',

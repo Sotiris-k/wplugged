@@ -1,6 +1,6 @@
-const markdownIt = require('markdown-it'); // eslint-disable-line
+const markdownIt = require('markdown-it');
 
 module.exports = async (children) => {
-  const md = new markdownIt(); // eslint-disable-line
+  const md = new markdownIt();
   return md.render(children);
 };

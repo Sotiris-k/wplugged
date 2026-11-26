@@ -22,5 +22,7 @@ Best practice
 - Use `vertical` orientation for sidebars and narrow containers.
 - The widget supports all shortcode attributes so you can customize behaviour
 	per-instance.
+- Settings set to `0` are preserved; for example, setting the maximum number of
+	children to `0` hides that field.
 
 ![Widget example](/img/docs/Widget-form-full.png)

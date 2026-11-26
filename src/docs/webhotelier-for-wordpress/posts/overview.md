@@ -17,6 +17,9 @@ manage bookings. This documentation explains how to install and use the
 WebHotelier for WordPress plugin, including shortcode usage, the widget, plugin
 settings and the Gutenberg block.
 
+The plugin requires WordPress 6.3 or later and PHP 7.4 or later, and is tested
+up to WordPress 7.1.
+
 Articles
 
 - [Installation](/docs/webhotelier-for-wordpress/installation/)

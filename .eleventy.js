@@ -1,6 +1,5 @@
 require('dotenv').config();
 
-const { execSync } = require('child_process');
 const dateFilter = require('./src/filters/date-filter.js');
 const eleventyNavigationPlugin = require('@11ty/eleventy-navigation');
 const htmlMinTransform = require('./src/transforms/html-min-transform.js');
@@ -18,10 +17,6 @@ module.exports = config => {
   config.addFilter('dateFilter', dateFilter);
   config.addFilter('w3DateFilter', w3DateFilter);
   config.addFilter('parentFilter', parentFilter);
-  config.addFilter('debugger', (...args) => {
-    console.log(...args);
-    debugger;
-  });
 
   config.addPlugin(eleventyNavigationPlugin);
   config.addPlugin(syntaxHighlight);
@@ -34,12 +29,12 @@ module.exports = config => {
   config.addPassthroughCopy('./src/font/**');
 
   config.addCollection('posts', collection => {
-    const items = collection.getFilteredByGlob('./src/posts/**/posts/*.md');
+    const items = collection.getFilteredByGlob('./src/docs/**/posts/*.md');
     return items.sort((a, b) => a.data.eleventyNavigation.order - b.data.eleventyNavigation.order);
   });
 
-  config.addAsyncShortcode('svgIcon', svgIconShortcode);
-  config.addAsyncShortcode('markdownRender', markdownRenderShortcode);
+  config.addShortcode('svgIcon', svgIconShortcode);
+  config.addShortcode('markdownRender', markdownRenderShortcode);
 
   if (isProduction) {
     config.addTransform('htmlmin', htmlMinTransform);
@@ -48,9 +43,12 @@ module.exports = config => {
   const markdownLib = markdownIt({ html: true }).use(
     markdownItAnchor,
     {
-      permalink: true,
-      permalinkClass: 'anchor',
-      permalinkSymbol: '#'
+      permalink: markdownItAnchor.permalink.linkInsideHeader({
+        class: 'anchor',
+        symbol: '#',
+        placement: 'after',
+        space: true
+      })
     }
   );
 

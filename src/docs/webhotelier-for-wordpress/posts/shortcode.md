@@ -105,5 +105,7 @@ Notes
 
 - If a setting is not provided in the shortcode it uses the plugin defaults from
   **WebHotelier Options** in the admin.
+- Attribute values are validated and sanitized before the form is rendered.
 - The plugin automatically handles date ranges and will adjust years when
-  necessary for `opening-closing-dates`.
+  necessary for `opening-closing-dates`. Seasons that wrap around the end of the
+  year (for example, November to March) are supported.

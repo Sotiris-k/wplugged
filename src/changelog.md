@@ -3,6 +3,24 @@ title: "Changelog"
 layout: "layouts/simple.html"
 ---
 
+## 1.12.0
+- Added compatibility with WordPress 7.1 and the always-iframed block editor
+- Verified Block API v3 support and added an explicit server-side save callback
+- Fixed PHP 8.4 compatibility issues around date parsing and option handling
+- Fixed translations being loaded before the `init` action
+- Added safer defaults and validation for shortcode, widget, and block attributes
+- Fixed widget settings incorrectly dropping values set to `0`
+- Fixed hotel seasons that wrap around the end of the year
+- Added direct-access protection to all PHP templates
+- Hardened the bundled Codestar backup AJAX handlers with capability checks and an option allowlist
+- Replaced the external Ko-fi widget script with a privacy-friendly link
+- Tested up to WordPress 7.1
+
+## 1.11.0
+- Changed text domain to match plugin slug for WordPress.org compliance
+- Updated Gutenberg block dependencies (@wordpress/scripts to v31)
+- Tested up to WordPress 6.9
+
 ## 1.10.0
 - Added proper security escaping to form output to prevent XSS vulnerabilities
 - Optimized CSS for better performance and maintainability

@@ -62,8 +62,9 @@ eleventyNavigation:
 ## Development Workflow
 
 ### Commands
+- **Node version**: Node 26 (see `.node-version`) is required
 - **Start dev server**: `npm start` — runs Eleventy with live reload + Sass watch
-- **Build production**: `npm run prod` — deletes dist/, builds minified site
+- **Build production**: `npm run prod` — deletes dist/, compiles Sass, builds minified site
 - **Lint Sass**: `npm run sass:lint` / `npm run sass:lint:fix`
 - **Lint JS**: `npm run js:lint` / `npm run js:lint:fix`
 
@@ -94,7 +95,7 @@ Uses `markdown-it` with `markdown-it-anchor` for heading anchors:
 - HTML allowed in markdown (`html: true`)
 
 ### Collections
-The `posts` collection filters by glob pattern `./src/posts/**/posts/*.md` and sorts by `eleventyNavigation.order`. When adding plugin docs, ensure files match this pattern.
+The `posts` collection filters by glob pattern `./src/docs/**/posts/*.md` and sorts by `eleventyNavigation.order`. When adding plugin docs, ensure files match this pattern.
 
 ### Asset Handling
 - **Images**: Place in `src/img/`, reference as `/img/file.png`

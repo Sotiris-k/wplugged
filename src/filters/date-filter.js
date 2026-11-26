@@ -1,7 +1,5 @@
-const moment = require('moment');
-
-module.exports = (value, locale) => {
-  moment.locale(locale);
-  const dateObject = moment(value);
-  return dateObject.format('MMMM DD, YYYY');
-};
+module.exports = (value, locale) => new Intl.DateTimeFormat(locale, {
+  year: 'numeric',
+  month: 'long',
+  day: '2-digit',
+}).format(new Date(value));
