@@ -34,7 +34,6 @@ module.exports = config => {
   });
 
   config.addShortcode('svgIcon', svgIconShortcode);
-  config.addShortcode('markdownRender', markdownRenderShortcode);
 
   if (isProduction) {
     config.addTransform('htmlmin', htmlMinTransform);
@@ -53,6 +52,8 @@ module.exports = config => {
   );
 
   config.setLibrary('md', markdownLib);
+
+  config.addShortcode('markdownRender', markdownRenderShortcode(markdownLib));
 
   // Temporarily disabled - pagefind binary download fails
   // config.on('eleventy.after', () => {
